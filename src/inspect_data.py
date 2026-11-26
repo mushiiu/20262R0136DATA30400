@@ -1,4 +1,4 @@
-"""Day 1 EDA: understand the data before modeling. Paste the printed output back to Claude."""
+"""Exploratory data analysis: dataset sizes, fields, empty metadata, text lengths and category statistics."""
 from collections import Counter
 
 import numpy as np
@@ -16,10 +16,10 @@ print("train keys:  ", list(train[0].keys()))
 print("test keys:   ", list(test[0].keys()))
 print("catalog[0]:", {k: str(v)[:150] for k, v in catalog[0].items()})
 print("train[0] review type / count:", type(train[0].get("reviews")).__name__, len(get_reviews(train[0])))
-# NOTE: review text is never printed, so this output is safe to share (project privacy rule).
+# Review text is intentionally never printed (privacy rule).
 print("train[0] item_id / category:", train[0].get("item_id"), "|", train[0].get("category_path"))
 
-print("\n=== structure checks (these decide our tricks) ===")
+print("\n=== structure checks ===")
 cat_ids = [c["item_id"] for c in catalog]
 train_ids = [t["item_id"] for t in train]
 print("unique catalog ids:", len(set(cat_ids)))

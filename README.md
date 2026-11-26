@@ -16,7 +16,7 @@ bash run.sh
 ```
 The final file is written to `outputs/` (rename to `<studentID>_final.csv` for Kaggle).
 
-## Pipeline (filled in as the project progresses)
+## Pipeline
 | Step | Script | What it does |
 |---|---|---|
 | 1 | `src/inspect_data.py` | Data statistics / sanity checks |

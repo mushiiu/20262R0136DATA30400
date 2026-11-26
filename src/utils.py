@@ -1,4 +1,4 @@
-"""Shared helpers: seeding, loading the 4 data files, building texts, evaluation."""
+"""Shared helpers: seeding, data loading, text construction, evaluation and submission writing."""
 import json
 import os
 import random
@@ -11,7 +11,7 @@ OUT_DIR = os.environ.get("OUT_DIR", os.path.join(ROOT, "outputs"))
 
 
 def set_seed(seed: int = 42):
-    """Required by the project spec (reproducibility)."""
+    """Fix all random seeds for reproducibility."""
     random.seed(seed)
     np.random.seed(seed)
     try:
@@ -66,7 +66,7 @@ def get_reviews(inst):
 
 
 def item_text(item, max_chars=None):
-    """Product text = title + store + features + description (title first: most informative)."""
+    """Product text = title + store + features + description (title first as the most informative field)."""
     parts = [as_text(item.get("title")), as_text(item.get("store")),
              as_text(item.get("features")), as_text(item.get("description"))]
     t = " | ".join(p for p in parts if p.strip())
@@ -88,7 +88,7 @@ def load_all():
 
 
 def train_val_split(train, n_val=2000, seed=42):
-    """Fixed local validation split. Val queries are still searched against the FULL catalog."""
+    """Fixed validation split. Validation queries are searched against the full catalog."""
     rng = np.random.RandomState(seed)
     idx = rng.permutation(len(train))
     val = [train[i] for i in idx[:n_val]]
@@ -97,7 +97,7 @@ def train_val_split(train, n_val=2000, seed=42):
 
 
 def recall_at_k(ranked_ids, gold_ids, k=10):
-    """ranked_ids: list of lists of item_ids; gold_ids: list of item_ids. The official metric."""
+    """ranked_ids: list of ranked item_id lists; gold_ids: list of gold item_ids."""
     hit = sum(1 for r, g in zip(ranked_ids, gold_ids) if g in r[:k])
     return hit / max(len(gold_ids), 1)
 
@@ -115,7 +115,7 @@ def report(name, ranked_ids, gold_ids):
 
 
 def write_submission(path, query_ids, ranked_ids, k=10):
-    """Format guess: query_id,item_ids (space separated). CHECK against the dummy baseline file."""
+    """Writes a CSV with columns query_id,item_ids (10 distinct ids, space separated)."""
     import csv
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", newline="") as f:

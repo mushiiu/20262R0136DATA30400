@@ -1,7 +1,7 @@
-"""Day 1: BM25 baseline (lecture 9). Query = concatenation of the 5 reviews, doc = product metadata.
+"""BM25 lexical retrieval baseline. Query = concatenation of the 5 reviews, document = product metadata.
 
 Outputs
-  outputs/bm25_val_top100.npy, outputs/bm25_test_top100.npy  (catalog row indices, reused later as candidates)
+  outputs/bm25_val_top100.npy, outputs/bm25_test_top100.npy  (catalog row indices, used as candidates for later stages)
   outputs/submission_bm25.csv
 """
 import argparse
