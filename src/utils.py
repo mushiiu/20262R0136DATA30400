@@ -115,12 +115,12 @@ def report(name, ranked_ids, gold_ids):
 
 
 def write_submission(path, query_ids, ranked_ids, k=10):
-    """Writes a CSV with columns query_id,item_ids (10 distinct ids, space separated)."""
+    """Writes a CSV with columns query_id,item_id_1,...,item_id_10 (10 distinct ids per query)."""
     import csv
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["query_id", "item_ids"])
+        w.writerow(["query_id"] + [f"item_id_{i}" for i in range(1, k + 1)])
         for q, r in zip(query_ids, ranked_ids):
             seen, top = set(), []
             for i in r:  # enforce 10 DISTINCT ids
@@ -128,5 +128,29 @@ def write_submission(path, query_ids, ranked_ids, k=10):
                     seen.add(i); top.append(i)
                 if len(top) == k:
                     break
-            w.writerow([q, " ".join(map(str, top))])
+            w.writerow([q] + [str(i) for i in top])
     print("wrote", path)
+
+
+def bm25_search(catalog, query_texts, k=100, k1=1.2, b=0.75):
+    """BM25 over product texts (stemming + English stopwords). Returns (indices, scores), shape (n_queries, k)."""
+    import bm25s
+    import Stemmer
+    stemmer = Stemmer.Stemmer("english")
+    corpus_tok = bm25s.tokenize([item_text(c) for c in catalog], stopwords="en", stemmer=stemmer, show_progress=False)
+    retriever = bm25s.BM25(k1=k1, b=b)
+    retriever.index(corpus_tok, show_progress=False)
+    q_tok = bm25s.tokenize(list(query_texts), stopwords="en", stemmer=stemmer, show_progress=False)
+    idx, scores = retriever.retrieve(q_tok, k=k, show_progress=False, n_threads=-1)
+    return idx, scores
+
+
+def excluded_rows(catalog, item_ids):
+    """Boolean mask over catalog rows whose item_id is in item_ids."""
+    item_ids = set(item_ids)
+    return np.array([c["item_id"] in item_ids for c in catalog])
+
+
+def drop_rows(ranked_rows, mask):
+    """Removes masked catalog rows from each ranked list (keeps order)."""
+    return [[r for r in rows if not mask[r]] for rows in ranked_rows]

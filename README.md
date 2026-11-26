@@ -21,6 +21,7 @@ The final file is written to `outputs/` (rename to `<studentID>_final.csv` for K
 |---|---|---|
 | 1 | `src/inspect_data.py` | Data statistics / sanity checks |
 | 2 | `src/bm25_baseline.py` | BM25 lexical retrieval, top-100 candidates |
+| 3 | `src/train_biencoder.py` | Dense bi-encoder (mpnet-base): zero-shot and contrastive fine-tuning |
 
 ## Large files
 Trained checkpoints (if any) are hosted at: <Google Drive link — add later>
