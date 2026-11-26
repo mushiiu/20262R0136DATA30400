@@ -1,0 +1,6 @@
+data/
+outputs/
+checkpoints/
+__pycache__/
+*.npy
+*.pt

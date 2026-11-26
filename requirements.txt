@@ -1,0 +1,9 @@
+torch>=2.1
+transformers>=4.40
+sentence-transformers>=3.0
+bm25s>=0.2
+PyStemmer
+numpy
+pandas
+tqdm
+faiss-cpu
