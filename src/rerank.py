@@ -229,7 +229,7 @@ def main():
           f"R@{args.top_k} (re-ranking ceiling) {ceiling:.4f}")
 
     if not args.predict_only:
-        model = AutoModelForSequenceClassification.from_pretrained(args.model, num_labels=1).to(DEVICE)
+        model = AutoModelForSequenceClassification.from_pretrained(args.model, num_labels=1).float().to(DEVICE)
         q_tr = pb.ids([query_string(x) for x in tr], args.q_len)
         pools = build_negative_pools(tr, tr_gold, train_candidates(args.dense_tag, tr), catalog,
                                      args.neg_depth, args.max_jacc)
@@ -286,7 +286,7 @@ def main():
         if DEVICE == "cuda":
             torch.cuda.empty_cache()
 
-    model = AutoModelForSequenceClassification.from_pretrained(ckpt_dir).to(DEVICE)
+    model = AutoModelForSequenceClassification.from_pretrained(ckpt_dir).float().to(DEVICE)
     print("scoring validation ...")
     ce_v = score_candidates(model, pb, q_val, d_ids, cv, args.top_k)
     sweep = [recall10(combine(cv, cv_s, ce_v, b, args.top_k)[0], val_gold) for b in BETAS]
