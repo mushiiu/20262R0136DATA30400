@@ -65,3 +65,9 @@
 [category plain (val)] reviews top1=0.7280 top5=0.9290 products top1=0.8170 top5=0.9635
 [category label (val)] reviews top1=0.7230 top5=0.9190 products top1=0.8090 top5=0.9625
 [category gcn (val)] reviews top1=0.7265 top5=0.9245 products top1=0.8110 top5=0.9655
+[ce_deberta epoch 1 (val500)] R@10=0.7300
+[ce_deberta epoch 2 (val500)] R@10=0.7340
+[ce_deberta on hybrid_dense_ft8 top50 beta=1.0] R@1=0.4030  R@10=0.7180  R@50=0.8495  R@100=0.9240
+[ce_bert epoch 1 (val500)] R@10=0.6780
+[ce_bert on hybrid_dense_ft8 top50 beta=1.5] R@1=0.3535  R@10=0.6840  R@50=0.8495  R@100=0.9240
+[ens_ce (ce_deberta+0.25*ce_bert) on hybrid_dense_ft8 top50 beta=1.5] R@1=0.4025  R@10=0.7210  R@50=0.8495  R@100=0.9240
