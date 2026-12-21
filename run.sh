@@ -6,7 +6,7 @@
 #
 # CKPT_ZIP=<path> uses a local copy of final_checkpoints.zip instead of downloading it.
 set -e
-CKPT_URL="https://drive.google.com/file/d/REPLACE_WITH_FILE_ID/view?usp=sharing"
+CKPT_URL="https://drive.google.com/file/d/18cd9lIFrxyRK8vLKankOiX2ezQCaqn_m/view?usp=sharing"
 mkdir -p outputs checkpoints figures
 pip install -q -r requirements.txt
 

@@ -46,7 +46,7 @@ Validation = 2,000 training groups held out with seed 42.
 
 ## Large files
 Trained checkpoints (`checkpoints/dense_ft8`, `checkpoints/ce_deberta`) and the cached training-split candidates are in
-`final_checkpoints.zip`: <https://drive.google.com/file/d/REPLACE_WITH_FILE_ID/view?usp=sharing>.
+`final_checkpoints.zip`: <https://drive.google.com/file/d/18cd9lIFrxyRK8vLKankOiX2ezQCaqn_m/view?usp=sharing>.
 `SKIP_TRAIN=1 bash run.sh` downloads it automatically.
 
 ## Reproducibility
