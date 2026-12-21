@@ -1,0 +1,73 @@
+[BM25 k1=1.2 b=0.75 (val)] R@1=0.1190  R@10=0.3175  R@50=0.5650  R@100=0.6775
+[BM25 k1=1.2 b=0.75 (val)] R@1=0.1190  R@10=0.3175  R@50=0.5650  R@100=0.6775
+[BM25 k1=1.2 b=0.75 (val)] R@1=0.1190  R@10=0.3175  R@50=0.5650  R@100=0.6775
+[BM25 k1=1.2 b=0.75 exclude-train (val)] R@1=0.1540  R@10=0.3980  R@50=0.6450  R@100=0.6775
+[dense_zeroshot zero-shot (val)] R@1=0.0035  R@10=0.0100  R@50=0.0285  R@100=0.0440
+[dense_zeroshot zero-shot exclude-train (val)] R@1=0.0045  R@10=0.0150  R@50=0.0380  R@100=0.0545
+[dense_ft epoch 1 (val)] R@1=0.1705  R@10=0.4535  R@50=0.7510  R@100=0.8565
+[dense_ft epoch 1 exclude-train (val)] R@1=0.2290  R@10=0.5670  R@50=0.8500  R@100=0.9160
+[dense_ft epoch 2 (val)] R@1=0.2065  R@10=0.5135  R@50=0.8005  R@100=0.8875
+[dense_ft epoch 2 exclude-train (val)] R@1=0.2640  R@10=0.6175  R@50=0.8745  R@100=0.9365
+[dense_ft epoch 3 (val)] R@1=0.2245  R@10=0.5260  R@50=0.8085  R@100=0.8965
+[dense_ft epoch 3 exclude-train (val)] R@1=0.2795  R@10=0.6330  R@50=0.8885  R@100=0.9410
+[dense_ft best (val)] R@1=0.2245  R@10=0.5260  R@50=0.8085  R@100=0.8965
+[dense_ft best exclude-train (val)] R@1=0.2795  R@10=0.6330  R@50=0.8885  R@100=0.9410
+[dense_hn epoch 1 (val)] R@1=0.1550  R@10=0.4065  R@50=0.7070  R@100=0.8145
+[dense_hn epoch 1 exclude-train (val)] R@1=0.2020  R@10=0.5160  R@50=0.8135  R@100=0.8840
+[dense_hn epoch 2 (val)] R@1=0.2055  R@10=0.5085  R@50=0.7720  R@100=0.8785
+[dense_hn epoch 2 exclude-train (val)] R@1=0.2625  R@10=0.6090  R@50=0.8780  R@100=0.9290
+[dense_hn epoch 3 (val)] R@1=0.2100  R@10=0.5210  R@50=0.7870  R@100=0.8825
+[dense_hn epoch 3 exclude-train (val)] R@1=0.2720  R@10=0.6235  R@50=0.8790  R@100=0.9305
+[dense_hn best (val)] R@1=0.2100  R@10=0.5210  R@50=0.7870  R@100=0.8825
+[dense_hn best exclude-train (val)] R@1=0.2720  R@10=0.6235  R@50=0.8790  R@100=0.9305
+[dense_ft5 epoch 1 (val)] R@1=0.1610  R@10=0.4600  R@50=0.7425  R@100=0.8540
+[dense_ft5 epoch 1 exclude-train (val)] R@1=0.2180  R@10=0.5590  R@50=0.8475  R@100=0.9120
+[dense_ft5 epoch 2 (val)] R@1=0.1975  R@10=0.5145  R@50=0.7895  R@100=0.8830
+[dense_ft5 epoch 2 exclude-train (val)] R@1=0.2575  R@10=0.6140  R@50=0.8730  R@100=0.9340
+[dense_ft5 epoch 3 (val)] R@1=0.2165  R@10=0.5320  R@50=0.8005  R@100=0.8940
+[dense_ft5 epoch 3 exclude-train (val)] R@1=0.2855  R@10=0.6335  R@50=0.8915  R@100=0.9395
+[dense_ft5 epoch 4 (val)] R@1=0.2315  R@10=0.5510  R@50=0.8195  R@100=0.9115
+[dense_ft5 epoch 4 exclude-train (val)] R@1=0.2970  R@10=0.6470  R@50=0.9020  R@100=0.9500
+[dense_ft5 epoch 5 (val)] R@1=0.2390  R@10=0.5675  R@50=0.8215  R@100=0.9110
+[dense_ft5 epoch 5 exclude-train (val)] R@1=0.3020  R@10=0.6605  R@50=0.9065  R@100=0.9505
+[dense_ft5 best (val)] R@1=0.2390  R@10=0.5675  R@50=0.8215  R@100=0.9110
+[dense_ft5 best exclude-train (val)] R@1=0.3020  R@10=0.6605  R@50=0.9065  R@100=0.9505
+[dense_ft_bs32 epoch 1 (val)] R@1=0.1700  R@10=0.4515  R@50=0.7535  R@100=0.8535
+[dense_ft_bs32 epoch 1 exclude-train (val)] R@1=0.2300  R@10=0.5580  R@50=0.8430  R@100=0.9200
+[dense_ft_bs32 epoch 2 (val)] R@1=0.2030  R@10=0.5175  R@50=0.8040  R@100=0.8860
+[dense_ft_bs32 epoch 2 exclude-train (val)] R@1=0.2665  R@10=0.6160  R@50=0.8745  R@100=0.9340
+[dense_ft_bs32 epoch 3 (val)] R@1=0.2210  R@10=0.5315  R@50=0.8075  R@100=0.8955
+[dense_ft_bs32 epoch 3 exclude-train (val)] R@1=0.2835  R@10=0.6305  R@50=0.8885  R@100=0.9395
+[dense_ft_bs32 best (val)] R@1=0.2210  R@10=0.5315  R@50=0.8075  R@100=0.8955
+[dense_ft_bs32 best exclude-train (val)] R@1=0.2835  R@10=0.6305  R@50=0.8885  R@100=0.9395
+[dense_ft8 epoch 1 (val)] R@1=0.1525  R@10=0.4295  R@50=0.7280  R@100=0.8410
+[dense_ft8 epoch 1 exclude-train (val)] R@1=0.2060  R@10=0.5340  R@50=0.8365  R@100=0.9085
+[dense_ft8 epoch 2 (val)] R@1=0.2005  R@10=0.5075  R@50=0.7855  R@100=0.8795
+[dense_ft8 epoch 2 exclude-train (val)] R@1=0.2575  R@10=0.6045  R@50=0.8680  R@100=0.9315
+[dense_ft8 epoch 3 (val)] R@1=0.2155  R@10=0.5325  R@50=0.7980  R@100=0.8880
+[dense_ft8 epoch 3 exclude-train (val)] R@1=0.2775  R@10=0.6215  R@50=0.8890  R@100=0.9395
+[dense_ft8 epoch 4 (val)] R@1=0.2230  R@10=0.5420  R@50=0.8150  R@100=0.8975
+[dense_ft8 epoch 4 exclude-train (val)] R@1=0.2825  R@10=0.6475  R@50=0.8915  R@100=0.9435
+[dense_ft8 epoch 5 (val)] R@1=0.2280  R@10=0.5530  R@50=0.8170  R@100=0.9095
+[dense_ft8 epoch 5 exclude-train (val)] R@1=0.2915  R@10=0.6525  R@50=0.9030  R@100=0.9470
+[dense_ft8 epoch 6 (val)] R@1=0.2470  R@10=0.5920  R@50=0.8380  R@100=0.9230
+[dense_ft8 epoch 6 exclude-train (val)] R@1=0.3090  R@10=0.6715  R@50=0.9145  R@100=0.9575
+[dense_ft8 epoch 7 (val)] R@1=0.2430  R@10=0.5840  R@50=0.8400  R@100=0.9250
+[dense_ft8 epoch 7 exclude-train (val)] R@1=0.3060  R@10=0.6715  R@50=0.9165  R@100=0.9525
+[dense_ft8 epoch 8 (val)] R@1=0.2455  R@10=0.5805  R@50=0.8385  R@100=0.9265
+[dense_ft8 epoch 8 exclude-train (val)] R@1=0.3065  R@10=0.6700  R@50=0.9180  R@100=0.9550
+[dense_ft8 best (val)] R@1=0.2470  R@10=0.5920  R@50=0.8380  R@100=0.9230
+[dense_ft8 best exclude-train (val)] R@1=0.3090  R@10=0.6715  R@50=0.9145  R@100=0.9575
+[hybrid_dense_ft8 score alpha=0.80 (val)] R@1=0.2650  R@10=0.6060  R@50=0.8495  R@100=0.9240
+[cat_plain lambda=0.0] R@1=0.2650  R@10=0.6060  R@50=0.8495  R@100=0.9240
+[cat_label lambda=0.0] R@1=0.2650  R@10=0.6060  R@50=0.8495  R@100=0.9240
+[cat_gcn lambda=0.0] R@1=0.2650  R@10=0.6060  R@50=0.8495  R@100=0.9240
+[category plain (val)] reviews top1=0.7280 top5=0.9290 products top1=0.8170 top5=0.9635
+[category label (val)] reviews top1=0.7230 top5=0.9190 products top1=0.8090 top5=0.9625
+[category gcn (val)] reviews top1=0.7265 top5=0.9245 products top1=0.8110 top5=0.9655
+[ce_deberta epoch 1 (val500)] R@10=0.7300
+[ce_deberta epoch 2 (val500)] R@10=0.7340
+[ce_deberta on hybrid_dense_ft8 top50 beta=1.0] R@1=0.4030  R@10=0.7180  R@50=0.8495  R@100=0.9240
+[ce_bert epoch 1 (val500)] R@10=0.6780
+[ce_bert on hybrid_dense_ft8 top50 beta=1.5] R@1=0.3535  R@10=0.6840  R@50=0.8495  R@100=0.9240
+[ens_ce (ce_deberta+0.25*ce_bert) on hybrid_dense_ft8 top50 beta=1.5] R@1=0.4025  R@10=0.7210  R@50=0.8495  R@100=0.9240
