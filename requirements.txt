@@ -8,3 +8,4 @@ pandas
 tqdm
 faiss-cpu
 protobuf>=7.36
+gdown
